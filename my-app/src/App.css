@@ -1,0 +1,180 @@
+:root {
+  --bg: #f6f4ee;
+  --ink: #272117;
+  --ink-soft: #6b5e4b;
+  --panel: #fffaf0;
+  --line: #d6c7aa;
+  --accent: #bc4a2f;
+  --accent-dark: #913722;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% 10%, #fff8e6 0%, transparent 42%),
+    radial-gradient(circle at 92% 84%, #f4dec2 0%, transparent 46%),
+    var(--bg);
+}
+
+.app-shell {
+  width: min(980px, 94vw);
+  margin: 2rem auto;
+  padding: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--panel) 88%, white 12%);
+  box-shadow: 0 14px 40px rgba(38, 30, 16, 0.15);
+}
+
+.form-header {
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.form-header h1 {
+  margin: 0.35rem 0 0.4rem;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.form-header p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.mega-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fffdf7;
+  padding: 1rem;
+}
+
+.card h2 {
+  margin: 0 0 0.8rem;
+  font-size: 1.1rem;
+}
+
+.grid {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.two-cols {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+label,
+fieldset {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.93rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #cebfa3;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  padding: 0.7rem 0.75rem;
+  font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, white 45%);
+  border-color: var(--accent);
+}
+
+fieldset {
+  border: 1px dashed #cfbea0;
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem 0.75rem;
+}
+
+legend {
+  padding: 0 0.3rem;
+  color: var(--ink-soft);
+}
+
+.inline-option {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.inline-option input {
+  width: auto;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  margin-top: 0.6rem;
+}
+
+.ghost-btn,
+.primary-btn {
+  border-radius: 999px;
+  padding: 0.7rem 1.2rem;
+  font: inherit;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.ghost-btn {
+  background: #fff8e8;
+  color: var(--ink);
+}
+
+.primary-btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.primary-btn:hover {
+  background: var(--accent-dark);
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    margin: 1rem auto;
+    padding: 1rem;
+    border-radius: 14px;
+  }
+
+  .two-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .ghost-btn,
+  .primary-btn {
+    width: 100%;
+  }
+}
